@@ -7,7 +7,7 @@ import com.fineui.java.quickstart.PageBase;
 import com.fineui.java.core.FineUIPageBase;
 import com.fineui.java.core.GridCommandEventArgs;
 import com.fineui.java.core.controls.Grid;
-import com.fineui.java.core.controls.TwinTriggerBox;
+import com.fineui.java.core.controls.TriggerBox;
 import com.fineui.java.quickstart.model.Movie;
 import com.fineui.java.quickstart.repository.MovieRepository;
 import org.springframework.data.domain.Page;
@@ -30,7 +30,7 @@ public class MovieModel extends PageBase {
 
     // 控件字段（字段名 == 模板 id，框架按名注入）
     Grid Grid1;
-    TwinTriggerBox ttbSearchMessage;
+    TriggerBox tbxSearchMessage;
 
     // Grid 的行模型来源：row-type-from="movies" 从此 getter 的泛型 List<Movie> 反射出行类型
     private List<Movie> movies;
@@ -51,7 +51,7 @@ public class MovieModel extends PageBase {
 
     /** 搜索 → 计数 → 排序分页 → 绑定（Spring Data 一次查询同时给出当前页数据与总记录数）。 */
     private void loadData() {
-        String kw = ttbSearchMessage.getValue().trim();   // RealTextField.getValue 永不返回 null（未设为空串）
+        String kw = tbxSearchMessage.getValue().trim();   // RealTextField.getValue 永不返回 null（未设为空串）
 
         int pageIndex = Grid1.getPageIndex();
         int pageSize = Grid1.getPageSize();
@@ -85,16 +85,8 @@ public class MovieModel extends PageBase {
         loadData();
     }
 
-    /** 搜索框「清空」触发器：清空文本 + 隐藏清空图标 + 重查。 */
-    public void ttbSearchMessage_Trigger1Click(Object sender, EventArgs e) {
-        ttbSearchMessage.setValue("");
-        ttbSearchMessage.setShowTrigger1(false);
-        loadData();
-    }
-
-    /** 搜索框「搜索」触发器：显示清空图标 + 重查。 */
-    public void ttbSearchMessage_Trigger2Click(Object sender, EventArgs e) {
-        ttbSearchMessage.setShowTrigger1(true);
+    /** 搜索和清空都按输入框当前值重新查询。 */
+    public void tbxSearchMessage_Search(Object sender, EventArgs e) {
         loadData();
     }
 
