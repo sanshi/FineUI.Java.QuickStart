@@ -51,7 +51,7 @@ public class MovieModel extends PageBase {
 
     /** 搜索 → 计数 → 排序分页 → 绑定（Spring Data 一次查询同时给出当前页数据与总记录数）。 */
     private void loadData() {
-        String kw = tbxSearchMessage.getValue().trim();   // RealTextField.getValue 永不返回 null（未设为空串）
+        String kw = tbxSearchMessage.getText().trim();
 
         int pageIndex = Grid1.getPageIndex();
         int pageSize = Grid1.getPageSize();
