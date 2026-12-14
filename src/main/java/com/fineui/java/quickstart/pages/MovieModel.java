@@ -87,6 +87,7 @@ public class MovieModel extends PageBase {
 
     /** 搜索和清空都按输入框当前值重新查询。 */
     public void tbxSearchMessage_Search(Object sender, EventArgs e) {
+        Grid1.setPageIndex(0);
         loadData();
     }
 
