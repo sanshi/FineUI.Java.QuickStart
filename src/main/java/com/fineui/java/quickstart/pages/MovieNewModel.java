@@ -6,7 +6,7 @@ import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.quickstart.PageBase;
 import com.fineui.java.core.FineUIPageBase;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.quickstart.model.Movie;
 import com.fineui.java.quickstart.repository.MovieRepository;
 
@@ -37,7 +37,7 @@ public class MovieNewModel extends PageBase {
         }
         movieRepository.save(movie);
         // 成功提示（顶部 toast）+ 关闭本窗口并回发父页（触发列表页 Window1_Close 刷新列表）
-        showNotify("保存成功！", MessageBoxIcon.Success);
+        showNotify("保存成功！", MessageBoxKind.Success);
         ActiveWindow.hidePostBack();
     }
 }
